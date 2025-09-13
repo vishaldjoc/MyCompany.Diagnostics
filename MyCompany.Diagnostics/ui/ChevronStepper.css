@@ -1,0 +1,71 @@
+.chevron-grid {
+  display: flex;
+  align-items: center;
+}
+
+.chevron-step {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 25px;
+  font-weight: bold;
+  font-size: 14px;
+  line-height: 1;
+  margin-right: -15px; /* overlap for connecting chevrons */
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  margin-right: 1rem;
+}
+
+/* Filled chevron */
+.chevron-step.filled {
+  background-color: inherit; /* will be overridden by inline style */
+  clip-path: polygon(
+    0 0,
+    calc(100% - 15px) 0,
+    100% 50%,
+    calc(100% - 15px) 100%,
+    0 100%,
+    15px 50%
+  );
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Hollow chevron */
+.chevron-step.hollow {
+  border-top: 2px solid;
+  border-bottom: 2px solid;
+  border-left: none;
+  border-right: none;
+  margin-right: 1rem;
+}
+
+/* Hollow chevron tips */
+.chevron-step.hollow::before {
+  content: "";
+  position: absolute;
+  right: -15px;
+  top: -2px;
+  width: 0;
+  height: 0;
+  border-left: 15px solid;
+  border-top: 18px solid transparent;
+  border-bottom: 18px solid transparent;
+}
+
+.chevron-step.hollow::after {
+  content: "";
+  position: absolute;
+  right: -13px;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-left: 13px solid #fff; /* background color */
+  border-top: 16px solid transparent;
+  border-bottom: 16px solid transparent;
+}
+
+.chevron-step:hover {
+  transform: scale(1.05);
+  cursor: pointer;
+}

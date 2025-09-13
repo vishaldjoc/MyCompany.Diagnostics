@@ -1,0 +1,30 @@
+.filled-grid {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.filled-step {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 25px;
+  font-weight: bold;
+  font-size: 14px;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 15px) 0,
+    100% 50%,
+    calc(100% - 15px) 100%,
+    0 100%,
+    15px 50%
+  );
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.filled-step:hover {
+  transform: scale(1.05);
+  cursor: pointer;
+}

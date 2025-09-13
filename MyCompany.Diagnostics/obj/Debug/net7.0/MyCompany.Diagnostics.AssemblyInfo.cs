@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyDescriptionAttribute("Diagnostics library for integrating Serilog with OpenTelemetry and Datadog")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e1fa0d0d40571840adcb1cc468c4564cd8739a33")]
 [assembly: System.Reflection.AssemblyProductAttribute("MyCompany.Diagnostics")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MyCompany.Diagnostics")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

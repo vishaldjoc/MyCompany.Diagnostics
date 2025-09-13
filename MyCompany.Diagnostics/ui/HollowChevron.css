@@ -1,0 +1,67 @@
+/* HollowChevron.css */
+body {
+  background: #f0f0f0;
+  font-family: sans-serif;
+  padding: 20px;
+}
+
+.hollow-grid {
+  display: flex;
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+}
+
+.hollow-step {
+  width: 120px;
+  height: 40px;
+  background: transparent;
+  color: #002453;
+  border-top: 2px solid #002453;
+  border-bottom: 2px solid #002453;
+  border-left: none;
+  border-right: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Chevron cutouts */
+.hollow-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  right: -20px;
+  top: -2px;
+  width: 0;
+  height: 0;
+  border-left: 20px solid #002453;
+  border-top: 22px solid transparent;
+  border-bottom: 22px solid transparent;
+}
+
+.hollow-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: -18px;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-left: 18px solid #f0f0f0;
+  border-top: 20px solid transparent;
+  border-bottom: 20px solid transparent;
+}
+
+/* First/last step corner adjustments */
+.hollow-step:first-child {
+  border-left: 1px solid transparent;
+  border-radius: 10px 0 0 0;
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+}
+
+.hollow-step:last-child {
+  border-right: 2px solid transparent;
+  border-radius: 0 10px 0 0;
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+}
