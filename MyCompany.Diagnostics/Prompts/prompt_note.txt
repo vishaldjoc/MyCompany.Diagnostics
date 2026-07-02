@@ -1,0 +1,113 @@
+I'm working on the Employee_NI solution which follows Clean Architecture with these layers:
+
+**Architecture:**
+- Domain: Core business entities and interfaces
+- Application: CQRS with MediatR (Commands/Queries with handlers)
+- Infrastructure: Data access (EF Core repositories), external services (Employee Directory API), Key Vault integration
+- Web: ASP.NET Core 8 Razor Pages + Web API controllers (serves React SPA)
+- UI: React + TypeScript + Vite SPA
+
+**Tech Stack:**
+- Backend: .NET 8, Entity Framework Core, MediatR, Serilog
+- Frontend: React 19, TypeScript, Vite, Material-UI/custom components
+- Auth: Windows Authentication (Negotiate/NTLM) with NI business unit authorization
+- Data: SQL Server (RecoveryMate DB, Central DB)
+
+**Patterns Used:**
+- CQRS: Separate read/write operations
+- Repository pattern with interfaces
+- Dependency injection throughout
+- Feature folders in Application layer
+- API controllers return IActionResult with standardized responses
+
+**Naming Conventions:**
+- Commands: {Action}{Entity}Command / CommandHandler
+- Queries: {Action}{Entity}Query / QueryHandler
+- DTOs: {Entity}Response, {Action}{Entity}Request
+- Repositories: I{Entity}Repository / {Entity}Repository
+- Controllers: {Entity}Controller with [ApiController], [Route("api/[controller]")]
+
+**Example Structure:**
+For a new feature "ManageInvoices":
+
+1. **Domain Layer:**
+   - Create entity: Invoice.cs in Domain/Entities
+   - Add repository interface: IInvoiceRepository.cs in Domain/Repositories
+
+2. **Application Layer:**
+   - Feature folder: Application/Features/Invoices/
+   - Commands: CreateInvoice/, UpdateInvoice/
+   - Queries: GetInvoiceById/, SearchInvoices/
+   - Each with: Command/Query class, Validator (FluentValidation), Handler, Response DTOs
+
+3. **Infrastructure Layer:**
+   - Repository: InvoiceRepository.cs implementing IInvoiceRepository
+   - DbContext: Add DbSet<Invoice> to ApplicationDbContext
+   - Register in DependencyInjection.cs
+
+4. **Web Layer:**
+   - Controller: InvoicesController.cs with CRUD endpoints
+   - Models: Request/Response DTOs in Models/Invoices/
+
+5. **UI Layer:**
+   - Pages: src/pages/invoices/InvoiceListPage.tsx, InvoiceDetailPage.tsx
+   - Components: InvoiceTable.tsx, InvoiceForm.tsx
+   - API client: src/services/invoiceService.ts
+   - Types: src/types/invoice.ts
+
+**Request:**
+Generate complete boilerplate for [YOUR_FEATURE_HERE] including:
+- All layers following the structure above
+- Proper dependency injection registration
+- TypeScript types and React components with hooks
+- API client with fetch calls
+- Error handling middleware integration
+- Authorization attributes where needed
+
+**Additional Context:**
+- Use existing patterns from EmployeesController/SearchEmployeesQuery as reference
+- Follow the coding style in ClaimRepository.cs for data access
+- Match the React component structure in ClaimSearchTable.tsx
+- Include proper null handling (nullable reference types enabled)
+- Add Serilog logging in handlers
+
+Quick Feature-Specific Prompt Template
+Create a new [FEATURE_NAME] feature in CST_NI solution following these patterns:
+
+**Backend (follow EmployeesController + SearchEmployeesQuery pattern):**
+- Application/Features/[Entity]/[Action][Entity]Query.cs with MediatR handler
+- Domain/Repositories/I[Entity]Repository.cs interface
+- Infrastructure/Repositories/[Entity]Repository.cs with EF Core
+- Web/Controllers/[Entity]Controller.cs with [HttpGet] endpoint
+- Register repository in Infrastructure/DependencyInjection.cs
+
+**Frontend (follow EmployeesSearchTable.tsx pattern):**
+- src/pages/[entity]/[Entity]Page.tsx - main page component
+- src/pages/[entity]/[Entity]Table.tsx - data table with Material-UI
+- src/services/[entity]Service.ts - API calls using fetch
+- src/types/[entity].ts - TypeScript interfaces
+
+**Requirements:**
+- Use async/await throughout
+- Include error handling (try/catch in handlers, error states in React)
+- Add loading states in React components
+- Follow existing CSS class naming (className="p-3", etc.)
+- Include proper TypeScript types (no 'any')
+
+Tips for Best Results:
+1.	Be Specific: Mention the exact entity/feature name
+2.	Reference Examples: Point to similar existing code (e.g., "like EmployeesController")
+3.	Specify Layer: If you only need one layer, say "just the React component" or "only the query handler"
+4.	Include Business Rules: Mention any validation, authorization, or special logic needed
+5.	State Dependencies: Mention if it relates to existing features
+
+
+Generate boilerplate for Employee data fetching in Sample:
+
+- Create GetSectionQuery in Application/Features/Employee/Queries/
+- Add GetSectionQuery method to IEmployeeRepository
+- Implement in EmployeeRepository using EF Core joins
+- Add endpoint to EmployeesController: GET /api/Employee/{Id}/section
+- Create useEmployee hook in UI/src/hooks/
+- Update Employee.tsx to use the hook and display loading/error states
+- Follow the pattern used in ClaimDetails.tsx and ClaimDetailsTable.tsx
